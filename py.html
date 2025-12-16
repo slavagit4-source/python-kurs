@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Free - Бесплатные курсы и практика по Python</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Source+Code+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #306998;
+            --secondary: #FFD43B;
+            --dark: #0A2A42;
+            --light: #F5F5F5;
+            --code-bg: #282C34;
+            --success: #4CAF50;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Шапка */
+        header {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        
+        .logo i {
+            font-size: 2.2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav a:hover {
+            color: var(--secondary);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Герой секция */
+        .hero {
+            background: linear-gradient(rgba(10, 42, 66, 0.9), rgba(48, 105, 152, 0.9)), url('https://images.unsplash.com/photo-1526379879527-8559ecfcaec9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: #f0f0f0;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--dark);
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            background-color: #ffed4e;
+        }
+        
+        /* Основной контент */
+        main {
+            padding: 4rem 0;
+        }
+        
+        section {
+            margin-bottom: 4rem;
+        }
+        
+        h2 {
+            font-size: 2.2rem;
+            color: var(--dark);
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+        }
+        
+        .section-intro {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 2.5rem;
+            max-width: 800px;
+        }
+        
+        /* Карточки курсов */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .course-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .course-header {
+            padding: 1.5rem;
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .course-header h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .course-platform {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        .course-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .course-desc {
+            margin-bottom: 1.5rem;
+            color: #555;
+            flex-grow: 1;
+        }
+        
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .course-link {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--dark);
+            text-align: center;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .course-link:hover {
+            background-color: #ffed4e;
+        }
+        
+        /* Практика */
+        .practice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .practice-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+        }
+        
+        .practice-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+        
+        .practice-icon {
+            background-color: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            font-size: 2.5rem;
+        }
+        
+        .practice-content {
+            padding: 1.5rem;
+        }
+        
+        .practice-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .practice-content p {
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+        
+        .practice-btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .practice-btn:hover {
+            background-color: #3a7bb9;
+        }
+        
+        /* Ресурсы */
+        .resources-list {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .resource-item {
+            display: flex;
+            align-items: center;
+            padding: 1.2rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .resource-item:last-child {
+            border-bottom: none;
+        }
+        
+        .resource-icon {
+            background-color: #f0f7ff;
+            color: var(--primary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .resource-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .resource-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .resource-link:hover {
+            color: var(--dark);
+            text-decoration: underline;
+        }
+        
+        /* Подвал */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 2rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                padding: 3rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .courses-grid,
+            .practice-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fab fa-python"></i>
+                    <span>Python Free</span>
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav>
+                    <ul id="mainNav">
+                        <li><a href="#courses"><i class="fas fa-graduation-cap"></i> Курсы</a></li>
+                        <li><a href="#practice"><i class="fas fa-code"></i> Практика</a></li>
+                        <li><a href="#resources"><i class="fas fa-book"></i> Ресурсы</a></li>
+                        <li><a href="#about"><i class="fas fa-info-circle"></i> О проекте</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Герой секция -->
+    <section class="hero">
+        <div class="container">
+            <h1>Бесплатные курсы и практика по Python</h1>
+            <p>Собираем лучшие бесплатные ресурсы для изучения Python: от основ до продвинутых тем, с интерактивными заданиями и реальными проектами.</p>
+            <a href="#courses" class="cta-button">Начать обучение бесплатно</a>
+        </div>
+    </section>
+
+    <!-- Основной контент -->
+    <main class="container">
+        <!-- Курсы -->
+        <section id="courses">
+            <h2>Бесплатные курсы</h2>
+            <p class="section-intro">Тщательно отобранные бесплатные курсы по Python от лучших образовательных платформ. Все курсы доступны полностью бесплатно или имеют бесплатный доступ к основному контенту.</p>
+            
+            <div class="courses-grid">
+                <!-- Курс 1 -->
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3>Python для начинающих</h3>
+                        <span class="course-platform">Stepik</span>
+                    </div>
+                    <div class="course-body">
+                        <p class="course-desc">Идеальный курс для старта. Основы синтаксиса, типы данных, функции, работа с файлами. Много практических заданий с автоматической проверкой.</p>
+                        <div class="course-meta">
+                            <span><i class="far fa-clock"></i> 30 часов</span>
+                            <span><i class="fas fa-tasks"></i> 150 заданий</span>
+                        </div>
+                        <a href="https://stepik.org/course/67/promo" target="_blank" class="course-link">Перейти к курсу</a>
+                    </div>
+                </div>
+                
+                <!-- Курс 2 -->
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3>Погружение в Python</h3>
+                        <span class="course-platform">Coursera</span>
+                    </div>
+                    <div class="course-body">
+                        <p class="course-desc">Более глубокий курс от МФТИ и Mail.ru Group. ООП, работа с библиотеками, основы веб-разработки. Сертификат можно получить бесплатно.</p>
+                        <div class="course-meta">
+                            <span><i class="far fa-clock"></i> 50 часов</span>
+                            <span><i class="fas fa-tasks"></i> 8 проектов</span>
+                        </div>
+                        <a href="https://www.coursera.org/learn/diving-in-python" target="_blank" class="course-link">Перейти к курсу</a>
+                    </div>
+                </div>
+                
+                <!-- Курс 3 -->
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3>Python: основы и применение</h3>
+                        <span class="course-platform">Stepik</span>
+                    </div>
+                    <div class="course-body">
+                        <p class="course-desc">Продвинутый курс от Bioinformatics Institute. Работа с данными, научные вычисления, визуализация. Много практики с реальными задачами.</p>
+                        <div class="course-meta">
+                            <span><i class="far fa-clock"></i> 60 часов</span>
+                            <span><i class="fas fa-tasks"></i> 200+ заданий</span>
+                        </div>
+                        <a href="https://stepik.org/course/512/promo" target="_blank" class="course-link">Перейти к курсу</a>
+                    </div>
+                </div>
+                
+                <!-- Курс 4 -->
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3>Введение в программирование (Python)</h3>
+                        <span class="course-platform">CS50</span>
+                    </div>
+                    <div class="course-body">
+                        <p class="course-desc">Легендарный курс от Гарварда на русском языке. Фундаментальные основы программирования на примере Python. Полностью бесплатно.</p>
+                        <div class="course-meta">
+                            <span><i class="far fa-clock"></i> 40 часов</span>
+                            <span><i class="fas fa-tasks"></i> 10+ проектов</span>
+                        </div>
+                        <a href="https://cs50.harvard.edu/college/2022/spring/" target="_blank" class="course-link">Перейти к курсу</a>
+                    </div>
+                </div>
+                
+                <!-- Курс 5 -->
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3>Python для анализа данных</h3>
+                        <span class="course-platform">Kaggle</span>
+                    </div>
+                    <div class="course-body">
+                        <p class="course-desc">Практический курс по анализу данных с использованием Pandas, NumPy, Matplotlib. Интерактивные уроки и соревнования с реальными датасетами.</p>
+                        <div class="course-meta">
+                            <span><i class="far fa-clock"></i> 25 часов</span>
+                            <span><i class="fas fa-tasks"></i> 7 модулей</span>
+                        </div>
+                        <a href="https://www.kaggle.com/learn/python" target="_blank" class="course-link">Перейти к курсу</a>
+                    </div>
+                </div>
+                
+                <!-- Курс 6 -->
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3>Интерактивный учебник Python</h3>
+                        <span class="course-platform">Hexlet</span>
+                    </div>
+                    <div class="course-body">
+                        <p class="course-desc">Практический курс с интерактивным выполнением кода прямо в браузере. Основы Python, структуры данных, введение в ООП.</p>
+                        <div class="course-meta">
+                            <span><i class="far fa-clock"></i> 35 часов</span>
+                            <span><i class="fas fa-tasks"></i> 100+ упражнений</span>
+                        </div>
+                        <a href="https://ru.hexlet.io/courses/python-basics" target="_blank" class="course-link">Перейти к курсу</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Практика -->
+        <section id="practice">
+            <h2>Практические задания</h2>
+            <p class="section-intro">Теория без практики бесполезна. Здесь вы найдете платформы с интерактивными заданиями, задачами разной сложности и проектами для портфолио.</p>
+            
+            <div class="practice-grid">
+                <!-- Практика 1 -->
+                <div class="practice-card">
+                    <div class="practice-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="practice-content">
+                        <h3>Codewars</h3>
+                        <p>Платформа с задачами (kata) разного уровня сложности. Решайте задачи, повышайте свой ранг, сравнивайте решения с другими программистами.</p>
+                        <a href="https://www.codewars.com/" target="_blank" class="practice-btn">Начать решать</a>
+                    </div>
+                </div>
+                
+                <!-- Практика 2 -->
+                <div class="practice-card">
+                    <div class="practice-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="practice-content">
+                        <h3>LeetCode</h3>
+                        <p>Подготовка к техническим собеседованиям. Задачи по алгоритмам и структурам данных с автоматической проверкой. Есть раздел для начинающих.</p>
+                        <a href="https://leetcode.com/" target="_blank" class="practice-btn">Начать решать</a>
+                    </div>
+                </div>
+                
+                <!-- Практика 3 -->
+                <div class="practice-card">
+                    <div class="practice-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <div class="practice-content">
+                        <h3>Real Python Projects</h3>
+                        <p>Коллекция идей для реальных проектов на Python: от простых утилит до веб-приложений и анализа данных. С пошаговыми инструкциями.</p>
+                        <a href="#resources" class="practice-btn">Смотреть проекты</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Ресурсы -->
+        <section id="resources">
+            <h2>Дополнительные ресурсы</h2>
+            <p class="section-intro">Полезные сайты, документация, книги и сообщества для углубленного изучения Python и поиска ответов на вопросы.</p>
+            
+            <div class="resources-list">
+                <!-- Ресурс 1 -->
+                <div class="resource-item">
+                    <div class="resource-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="resource-info">
+                        <h3>Документация Python</h3>
+                        <p>Официальная документация на русском языке с примерами и руководствами.</p>
+                        <a href="https://docs.python.org/3/" target="_blank" class="resource-link">Перейти к документации</a>
+                    </div>
+                </div>
+                
+                <!-- Ресурс 2 -->
+                <div class="resource-item">
+                    <div class="resource-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="resource-info">
+                        <h3>Stack Overflow на русском</h3>
+                        <p>Сообщество программистов, где можно задать вопрос и получить ответ.</p>
+                        <a href="https://ru.stackoverflow.com/questions/tagged/python" target="_blank" class="resource-link">Перейти к сообществу</a>
+                    </div>
+                </div>
+                
+                <!-- Ресурс 3 -->
+                <div class="resource-item">
+                    <div class="resource-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div class="resource-info">
+                        <h3>YouTube каналы по Python</h3>
+                        <p>Подборка лучших русскоязычных YouTube каналов с уроками по Python.</p>
+                        <a href="https://www.youtube.com/results?search_query=python+%D1%83%D1%80%D0%BE%D0%BA%D0%B8" target="_blank" class="resource-link">Смотреть уроки</a>
+                    </div>
+                </div>
+                
+                <!-- Ресурс 4 -->
+                <div class="resource-item">
+                    <div class="resource-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div class="resource-info">
+                        <h3>Бесплатные книги по Python</h3>
+                        <p>Коллекция бесплатных электронных книг для изучения Python.</p>
+                        <a href="https://github.com/vitalets/awesome-learning-resources/blob/master/README.ru.md#python" target="_blank" class="resource-link">Смотреть книги</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- О проекте -->
+        <section id="about">
+            <h2>О проекте</h2>
+            <div class="resources-list">
+                <p>Этот сайт создан для того, чтобы собрать в одном месте лучшие бесплатные ресурсы для изучения Python. Все курсы и платформы для практики, представленные здесь, действительно бесплатны или имеют бесплатный доступ к основному контенту.</p>
+                <p>Python — один из самых популярных и востребованных языков программирования. Он используется в веб-разработке, анализе данных, машинном обучении, автоматизации и многих других областях.</p>
+                <p>Начните изучать Python сегодня — это может изменить вашу карьеру и открыть новые возможности!</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Python Free</h3>
+                    <p>Сайт о бесплатных курсах и практических заданиях по Python. Все материалы тщательно отобраны и проверены.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Быстрые ссылки</h3>
+                    <ul class="footer-links">
+                        <li><a href="#courses"><i class="fas fa-chevron-right"></i> Курсы</a></li>
+                        <li><a href="#practice"><i class="fas fa-chevron-right"></i> Практика</a></li>
+                        <li><a href="#resources"><i class="fas fa-chevron-right"></i> Ресурсы</a></li>
+                        <li><a href="#about"><i class="fas fa-chevron-right"></i> О проекте</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:info@pythonfree.ru"><i class="fas fa-envelope"></i> info@pythonfree.ru</a></li>
+                        <li><a href="https://t.me/python_free" target="_blank"><i class="fab fa-telegram"></i> Telegram канал</a></li>
+                        <li><a href="https://github.com/python-free" target="_blank"><i class="fab fa-github"></i> GitHub проекта</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Python Free. Все права на курсы принадлежат их авторам. Сайт является агрегатором бесплатных образовательных ресурсов.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const nav = document.getElementById('mainNav');
+            nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+        });
+        
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Закрываем мобильное меню после клика
+                    if (window.innerWidth <= 768) {
+                        document.getElementById('mainNav').style.display = 'none';
+                    }
+                }
+            });
+        });
+        
+        // Анимация карточек при прокрутке
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Наблюдаем за карточками курсов
+        document.querySelectorAll('.course-card, .practice-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+        
+        // Адаптация меню при изменении размера окна
+        window.addEventListener('resize', function() {
+            const nav = document.getElementById('mainNav');
+            if (window.innerWidth > 768) {
+                nav.style.display = 'flex';
+            } else {
+                nav.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
